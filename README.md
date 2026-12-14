@@ -5,7 +5,7 @@ Per-customer tax exemption (`ALL` or a list of tax descriptions) on the customer
 - **Version:** v1.0.0
 - **Requires:** Zen Cart 2.2.0–2.2.2
 - **Author:** zenX
-- **Repository:** `JimmyJNS/zenx-customer-tax-exempt` (to be created — see the setup checklist in the main zenx repo)
+- **Repository:** `jimmieJNS/zenx-customer-tax-exempt` (to be created — see the setup checklist in the main zenx repo)
 
 ## Install
 
