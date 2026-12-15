@@ -50,3 +50,55 @@ The field matches on tax descriptions, so the wording must match your tax setup.
 
 ---
 *zenX plugin for Zen Cart. Install on a test copy of your store first, and keep a backup.*
+
+---
+
+## Install
+
+1. Back up your store files and database, and test on a copy of your store
+   first if you can.
+2. Unzip the download and copy the plugin folder so the store contains
+   `zc_plugins/JnsCustomerTaxExempt/v1.0.0/manifest.php` (that is, upload the `JnsCustomerTaxExempt`
+   folder into `zc_plugins/`, keeping the `v1.0.0` version folder inside it).
+   Do not rename the `JnsCustomerTaxExempt` folder and do not copy the files loose into
+   the store root. No core files are edited.
+3. In Zen Cart admin go to **Modules > Plugin Manager**, find the plugin,
+   and click **Install**.
+4. Edit a customer under **Customers** and set the **Tax Exempt** field:
+   `ALL` for full exemption, or a comma-separated list of your tax
+   descriptions for partial exemption. Blank = not exempt.
+
+## Upgrade
+
+Back up first. Replace `zc_plugins/JnsCustomerTaxExempt/v1.0.0/` with
+the new package contents (or add the newer version folder) and run the
+Plugin Manager upgrade/install as prompted. The
+`customers_tax_exempt` column and its values are kept.
+
+## Uninstall
+
+In **Modules > Plugin Manager**, uninstall **zenX Customer Tax Exempt**.
+That removes the admin field and the storefront tax-exemption observer,
+so checkout tax returns to core behaviour.
+
+## Data retained / purge (complete removal)
+
+Retained on uninstall, on purpose: the `customers.customers_tax_exempt`
+TEXT column and every value in it (compatible with the legacy Customer
+Tax-Exempt plugin), so reinstalling reconnects to the same exemptions.
+The plugin creates no tables and no configuration settings.
+
+To purge completely after uninstalling, delete the
+`zc_plugins/JnsCustomerTaxExempt/` folder. Only if you are sure nothing
+else uses the exemption field, also run the SQL below, replacing
+`PREFIX_` with your Zen Cart `DB_PREFIX` (often blank). **Warning:**
+this permanently deletes all stored exemption values.
+
+```sql
+ALTER TABLE PREFIX_customers DROP COLUMN customers_tax_exempt;
+```
+
+## External services
+
+**None.** The plugin makes no external service calls; exemption checks
+run entirely against your own store's customer and tax-rate tables.

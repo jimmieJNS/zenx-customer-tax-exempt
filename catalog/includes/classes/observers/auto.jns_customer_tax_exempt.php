@@ -4,7 +4,7 @@
  *
  * Reads customers.customers_tax_exempt for the logged-in customer:
  *   'ALL' (or 1/yes/true/exempt) = exempt from every tax
- *   'FL TAX 7.0%, ...'           = exempt from those tax descriptions only
+ *   'State Tax 7.0%, ...'           = exempt from those tax descriptions only
  *   blank/NULL                   = not exempt
  * Hooks the core tax-function override notifiers, so checkout, order
  * totals, shipping tax and ZX POS (all core tax functions) honor it.
@@ -75,8 +75,10 @@ class zcObserverJnsCustomerTaxExempt extends base
     {
         global $db;
         if ($countryId === -1 && $zoneId === -1) {
-            $countryId = (int)($_SESSION['customer_country_id'] ?? STORE_COUNTRY);
-            $zoneId = (int)($_SESSION['customer_zone_id'] ?? STORE_ZONE);
+            $countryId = (int)($_SESSION['customer_country_id']
+                ?? (defined('STORE_COUNTRY') ? STORE_COUNTRY : 0));
+            $zoneId = (int)($_SESSION['customer_zone_id']
+                ?? (defined('STORE_ZONE') ? STORE_ZONE : 0));
         }
         $languageId = (int)($_SESSION['languages_id'] ?? 1);
         $result = $db->Execute(

@@ -12,4 +12,9 @@ class ScriptedInstaller extends ScriptedInstallBase
         parent::executeInstall();
     }
     // Uninstall intentionally keeps customers_tax_exempt column/data.
+    protected function executeUpgrade($oldVersion)
+    {
+        $this->executeInstall();
+        parent::executeUpgrade($oldVersion);
+    }
 }
